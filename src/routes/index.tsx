@@ -318,7 +318,7 @@ function Index() {
             >
               <img
                 src={logoSeven.url}
-                alt="7."
+                alt="Rakesh Gajre logo"
                 className="h-9 w-9 md:h-11 md:w-11 drop-shadow-[0_0_12px_rgba(255,80,80,0.35)] transition-transform hover:scale-105"
               />
             </Link>
@@ -1253,7 +1253,7 @@ function Index() {
         <div className="grid gap-12 pb-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Link to="/admin/login" aria-label="Admin login">
-              <img src={logoSeven.url} alt="7." className="h-10 w-10 transition-transform hover:scale-105" />
+              <img src={logoSeven.url} alt="Rakesh Gajre logo" className="h-10 w-10 transition-transform hover:scale-105" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               UI/UX designer and CS engineer designing intuitive digital experiences through

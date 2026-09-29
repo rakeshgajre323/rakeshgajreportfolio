@@ -176,7 +176,7 @@ function HirePage() {
         </Link>
         <img
           src={logoSeven.url}
-          alt="7."
+          alt="Rakesh Gajre logo"
           className="h-9 w-9 md:h-11 md:w-11 drop-shadow-[0_0_12px_rgba(255,80,80,0.35)]"
         />
         <a
