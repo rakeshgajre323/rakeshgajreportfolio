@@ -35,7 +35,11 @@ export const Route = createFileRoute("/hire")({
         content:
           "Available for design partnerships, product work, and freelance collaborations.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://rakeshgajreportfolio.live/hire" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://rakeshgajreportfolio.live/hire" }],
   }),
   component: HirePage,
 });
@@ -87,22 +91,52 @@ function HirePage() {
   const [errorMsg, setErrorMsg] = useState<string>("");
   const formRef = useRef<HTMLFormElement | null>(null);
 
+  const openedAtRef = useRef<number>(Date.now());
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+
+    // Bot protection: honeypot field + minimum time on page
+    if (String(fd.get("website_url") || "") !== "" || Date.now() - openedAtRef.current < 3000) {
+      setStatus("success");
+      form.reset();
+      return;
+    }
+
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    if (name.length < 2 || name.length > 100) {
+      setStatus("error");
+      setErrorMsg("Please enter your name (2–100 characters)");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 255) {
+      setStatus("error");
+      setErrorMsg("Please enter a valid email address");
+      return;
+    }
+    if (message.length < 10 || message.length > 2000) {
+      setStatus("error");
+      setErrorMsg("Please write a message between 10 and 2000 characters");
+      return;
+    }
+
     const payload = {
-      name: String(fd.get("name") || ""),
-      email: String(fd.get("email") || ""),
-      company: String(fd.get("company") || ""),
-      role: String(fd.get("role") || ""),
-      budget: String(fd.get("budget") || ""),
-      timeline: String(fd.get("timeline") || ""),
-      project_type: String(fd.get("project_type") || ""),
-      message: String(fd.get("message") || ""),
-      _subject: `New Hire Inquiry from ${fd.get("name") || "Website"}`,
+      name,
+      email,
+      company: String(fd.get("company") || "").slice(0, 150),
+      role: String(fd.get("role") || "").slice(0, 150),
+      budget: String(fd.get("budget") || "").slice(0, 100),
+      timeline: String(fd.get("timeline") || "").slice(0, 100),
+      project_type: String(fd.get("project_type") || "").slice(0, 100),
+      message,
+      _subject: `New Hire Inquiry from ${name}`,
       _template: "table",
       _captcha: "false",
+      _honey: "",
     };
 
     setStatus("sending");

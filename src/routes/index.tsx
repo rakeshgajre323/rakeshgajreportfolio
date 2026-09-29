@@ -66,6 +66,11 @@ export const Route = createFileRoute("/")({
         content:
           "Designing intuitive digital experiences through user research, interaction design, and user-centered thinking.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://rakeshgajreportfolio.live/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/adb680e6-a36f-4b42-906b-284e0b3fd468" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/adb680e6-a36f-4b42-906b-284e0b3fd468" },
     ],
     links: [
       { rel: "preload", as: "image", href: portrait, fetchPriority: "high" },
@@ -1319,6 +1324,10 @@ function Index() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/70 py-6 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
           <span>© {new Date().getFullYear()} Rakesh Gajre — All rights reserved</span>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link to="/privacy" className="hover:text-accent">Privacy</Link>
+            <Link to="/terms" className="hover:text-accent">Terms</Link>
+          </nav>
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="hover:text-accent">
             Back to top ↑
           </button>
