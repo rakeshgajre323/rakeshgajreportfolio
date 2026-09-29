@@ -71,8 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Rakesh Gajre — UI/UX Designer" },
       { name: "twitter:description", content: "Portfolio of Rakesh Gajre — UI/UX designer and CS engineer designing intuitive digital experiences." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/adb680e6-a36f-4b42-906b-284e0b3fd468" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/adb680e6-a36f-4b42-906b-284e0b3fd468" },
+      { property: "og:site_name", content: "Rakesh Gajre" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

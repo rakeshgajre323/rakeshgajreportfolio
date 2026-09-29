@@ -40,9 +40,25 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Force HTTPS on the live site
+      const url = new URL(request.url);
+      const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+      if (proto === "http" && url.hostname !== "localhost" && !url.hostname.startsWith("127.")) {
+        url.protocol = "https:";
+        return Response.redirect(url.toString(), 301);
+      }
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const response = await normalizeCatastrophicSsrResponse(
+        await handler.fetch(request, env, ctx),
+      );
+      try {
+        response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+        response.headers.set("X-Content-Type-Options", "nosniff");
+        response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+      } catch {
+        // immutable headers — skip
+      }
+      return response;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
