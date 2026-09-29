@@ -166,10 +166,11 @@ export function ConsentBanner() {
       id="rg-consent-banner"
       className="fixed bottom-4 left-1/2 z-[100] w-[min(640px,calc(100%-2rem))] -translate-x-1/2 rounded-2xl border border-white/15 bg-black/85 p-4 text-sm text-white/85 shadow-2xl backdrop-blur-xl"
       role="dialog"
-      aria-label="Privacy consent"
+      aria-label="Cookie consent"
     >
       <p className="leading-relaxed">
-        This site uses privacy-friendly analytics to understand traffic. Allow anonymous tracking?
+        This site uses cookies and privacy-friendly analytics to understand traffic. Allow anonymous tracking?{" "}
+        <a href="/privacy" className="underline hover:text-white">Privacy policy</a>
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
         <button
