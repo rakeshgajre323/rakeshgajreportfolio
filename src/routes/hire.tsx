@@ -471,14 +471,22 @@ function HirePage() {
                   placeholder="What are you building, your goals, and anything I should know…"
                 />
 
+                {/* Honeypot — hidden from humans, bots fill it */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label>
+                    Website
+                    <input type="text" name="website_url" tabIndex={-1} autoComplete="off" />
+                  </label>
+                </div>
+
                 {status === "error" && (
                   <motion.p
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-sm text-red-400"
+                    role="alert"
+                    className="text-sm text-destructive"
                   >
-                    Couldn't send — {errorMsg}. Try emailing directly at
-                    rakeshgajre.work@gmail.com.
+                    {errorMsg}. Or email me directly at rakeshgajre.work@gmail.com.
                   </motion.p>
                 )}
 
