@@ -28,6 +28,7 @@ const Charts = {
 
 export const Route = createFileRoute("/admin/dashboard")({
   ssr: false,
+  head: () => ({ meta: [{ title: "Admin — Rakesh Gajre" }, { name: "robots", content: "noindex, nofollow" }] }),
   beforeLoad: async () => {
     const res = await adminCheck();
     if (!res.isAdmin) throw redirect({ to: "/admin/login" });

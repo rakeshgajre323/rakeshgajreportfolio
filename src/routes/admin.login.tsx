@@ -5,6 +5,7 @@ import { adminLogin, adminCheck } from "@/lib/admin-auth.functions";
 
 export const Route = createFileRoute("/admin/login")({
   ssr: false,
+  head: () => ({ meta: [{ title: "Admin — Rakesh Gajre" }, { name: "robots", content: "noindex, nofollow" }] }),
   beforeLoad: async () => {
     try {
       const res = await adminCheck();
