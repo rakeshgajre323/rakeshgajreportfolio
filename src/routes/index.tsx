@@ -38,6 +38,8 @@ import logoSeven from "@/assets/logo-seven.png.asset.json";
 import logoJnv from "@/assets/logo-jnv.png";
 import logoAurora from "@/assets/logo-aurora.png";
 import logoStudentTribe from "@/assets/logo-studenttribe.png";
+import taoLogo from "@/assets/tao-digital-logo.svg.asset.json";
+import ngpLogo from "@/assets/nextgenpros-logo.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import upgradLogo from "@/assets/upgrad-logo.png.asset.json";
 import googleStartupsLogo from "@/assets/google-startups-logo.png.asset.json";
@@ -930,6 +932,15 @@ function Index() {
             <ol className="mt-8 space-y-6 border-l border-border/70 pl-6">
               {[
                 {
+                  when: "2026 — Present",
+                  what: "UI/UX Designer",
+                  where: "TAO Digital Solutions",
+                  logo: taoLogo.url,
+                  logoClass: "h-5 w-auto max-w-[90px] object-contain",
+                  href: "https://www.taodigitalsolutions.com/",
+                  via: { name: "NextGenPros Inc", logo: ngpLogo.url, href: "https://nextgenprosinc.com/" },
+                },
+                {
                   when: "May 2026 — Present",
                   what: "UI/UX Design Intern",
                   where: "Student Tribe",
@@ -969,11 +980,23 @@ function Index() {
                       rel="noreferrer"
                       className="mt-1 inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-accent"
                     >
-                      <img src={e.logo} alt="" className="h-5 w-5 object-contain" />
+                      <img src={e.logo} alt="" className={e.logoClass ?? "h-5 w-5 object-contain"} />
                       <span>{e.where}</span>
                     </a>
                   ) : (
                     <div className="text-sm text-foreground/80">{e.where}</div>
+                  )}
+                  {e.via && (
+                    <a
+                      href={e.via.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 flex items-center gap-2 text-xs text-muted-foreground hover:text-accent"
+                    >
+                      <span>via</span>
+                      <span className="inline-flex rounded bg-white px-1 py-0.5"><img src={e.via.logo} alt="" className="h-4 w-auto object-contain" /></span>
+                      <span>{e.via.name}</span>
+                    </a>
                   )}
                   {e.note && <p className="mt-2 max-w-sm text-sm text-muted-foreground">{e.note}</p>}
                 </li>
