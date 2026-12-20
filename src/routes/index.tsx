@@ -1370,6 +1370,9 @@ function Index() {
             GAJRE
           </span>
         </h2>
+        <p className="py-5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          Last updated in Dec 2026
+        </p>
         <div className="h-1 bg-accent" />
       </footer>
     </main>
