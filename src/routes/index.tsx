@@ -933,12 +933,12 @@ function Index() {
               {[
                 {
                   when: "2026 — Present",
-                  what: "UI/UX Designer",
-                  where: "TAO Digital Solutions",
-                  logo: taoLogo.url,
+                  what: "Data Annotation",
+                  where: "NextGenPros Inc",
+                  logo: ngpLogo.url,
                   logoClass: "h-5 w-auto max-w-[90px] object-contain",
-                  href: "https://www.taodigitalsolutions.com/",
-                  via: { name: "NextGenPros Inc", logo: ngpLogo.url, href: "https://nextgenprosinc.com/" },
+                  href: "https://nextgenprosinc.com/",
+                  via: { name: "TAO Digital Solutions", logo: taoLogo.url, href: "https://www.taodigitalsolutions.com/" },
                 },
                 {
                   when: "May 2026 — Present",
@@ -994,7 +994,7 @@ function Index() {
                       className="mt-1 flex items-center gap-2 text-xs text-muted-foreground hover:text-accent"
                     >
                       <span>via</span>
-                      <span className="inline-flex rounded bg-white px-1 py-0.5"><img src={e.via.logo} alt="" className="h-4 w-auto object-contain" /></span>
+                      <span className="inline-flex px-1 py-0.5"><img src={e.via.logo} alt="" className="h-4 w-auto object-contain" /></span>
                       <span>{e.via.name}</span>
                     </a>
                   )}
