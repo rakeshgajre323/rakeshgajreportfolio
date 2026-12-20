@@ -932,7 +932,7 @@ function Index() {
             <ol className="mt-8 space-y-6 border-l border-border/70 pl-6">
               {[
                 {
-                  when: "2026 — Present",
+                  when: "Aug 2026 — Present",
                   what: "Data Annotation",
                   where: "NextGenPros Inc",
                   logo: ngpLogo.url,
