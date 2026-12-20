@@ -1358,7 +1358,7 @@ function Index() {
 
         <h2 className="group/word -mb-4 select-none cursor-default flex flex-col items-center leading-none">
           <span
-            className="font-display text-[18vw] leading-[0.78] tracking-tight text-foreground/90 transition-all duration-700 group-hover/word:tracking-tighter"
+            className="font-display text-[18vw] leading-[0.78] tracking-tight text-foreground/90 transition-all duration-700 group-hover/word:tracking-tighter group-hover/word:text-accent"
             style={{ textShadow: "0 2px 24px rgba(0,0,0,0.6)" }}
           >
             RAKESH
