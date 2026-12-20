@@ -941,7 +941,7 @@ function Index() {
                   via: { name: "TAO Digital Solutions", logo: taoLogo.url, href: "https://www.taodigitalsolutions.com/" },
                 },
                 {
-                  when: "May 2026 — Present",
+                  when: "May 2026 — Oct 2026",
                   what: "UI/UX Design Intern",
                   where: "Student Tribe",
                   logo: logoStudentTribe,
